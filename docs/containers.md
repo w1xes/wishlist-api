@@ -67,7 +67,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 | `EXPOSE 8000` | документація порту, на публікацію не впливає |
 | `CMD [...]` у exec-формі | uvicorn стає PID 1 і сам отримує SIGTERM, оболонки між Docker і застосунком немає. Слухає `0.0.0.0`, інакше порт не був би доступний ззовні контейнера |
 
-У образі немає жодної конфігурації: хост і пароль бази, адреса Redis, дозволені origin передаються змінними середовища (`POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `REDIS_URL`, `UI_ORIGIN`). Один образ підходить для будь-якого середовища.
+У образі немає жодної конфігурації: хост і пароль бази, адреса Redis, дозволені origin передаються змінними середовища (`POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `REDIS_URL`, `UI_ORIGIN`). Один образ підходить для будь-якого середовища. `REDIS_URL`, як і `POSTGRES_PASSWORD`, не має значення за замовчуванням у коді: без нього `/ready` не працює. У стеку адресу задає `compose.yaml` (`${REDIS_URL:-redis://redis:6379/0}`), а змінити її можна в `.env`.
 
 Таблиці створює сам застосунок: `lifespan` у `app/main.py` викликає `Base.metadata.create_all(get_engine())` при старті. Запуск лишається простою командою uvicorn, обгортки зі скриптом немає.
 

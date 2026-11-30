@@ -60,6 +60,7 @@ docker compose down -v           # те саме і видалити том з �
 | Змінна | Значення за замовчуванням | Призначення |
 |---|---|---|
 | `POSTGRES_PASSWORD` | немає, обов'язкова | пароль Postgres і API |
+| `REDIS_URL` | `redis://redis:6379/0` (задає `compose.yaml`) | адреса Redis, яку бачить API |
 | `API_PORT` | `8000` | порт API на хості |
 | `UI_PORT` | `8081` | порт UI на хості |
 | `VITE_API_BASE` | `http://localhost:<API_PORT>` | адреса API, яку бачить браузер |
@@ -116,10 +117,12 @@ docker run --rm -p 8000:8000 \
 
 ## Тести та лінтер
 
-Тестам потрібні Postgres і Redis та змінна `POSTGRES_PASSWORD`. CI запускає їх як service containers, локально вони мають слухати `127.0.0.1:5432` і `127.0.0.1:6379`. Порти Postgres і Redis зі `compose.yaml` на хост не відкриваються навмисно.
+Тестам потрібні Postgres і Redis та змінні `POSTGRES_PASSWORD` і `REDIS_URL`. CI запускає бази як service containers, локально вони мають слухати `127.0.0.1:5432` і `127.0.0.1:6379`. Порти Postgres і Redis зі `compose.yaml` на хост не відкриваються навмисно.
 
 ```bash
 pip install -r requirements-dev.txt
+export POSTGRES_PASSWORD=...                       # PowerShell: $env:POSTGRES_PASSWORD = '...'
+export REDIS_URL=redis://127.0.0.1:6379/0          # PowerShell: $env:REDIS_URL = 'redis://127.0.0.1:6379/0'
 pytest
 ruff check .
 ```
