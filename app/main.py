@@ -57,7 +57,7 @@ def health() -> dict[str, str]:
 
 @app.get("/ready")
 def readiness() -> dict[str, str]:
-    redis_url = environ.get("REDIS_URL", "redis://127.0.0.1:6379/0")
+    redis_url = environ["REDIS_URL"]
     try:
         with get_engine().connect() as connection:
             connection.execute(text("SELECT 1"))
